@@ -2,7 +2,7 @@
 
 Implementación desde cero del **Algoritmo de Dijkstra** en **C (C11)** para el cálculo de caminos mínimos y construcción de tablas de enrutamiento (*next-hop*) en redes de routers, desarrollado en **Taller de Programación II** (Instituto Politécnico Superior "Gral. San Martín" - UNR).
 
-📄 **[Ver Informe Técnico del Proyecto](Informe Técnico - Jimena Carracedo.pdf)**
+📄 **[Ver Informe Técnico del Proyecto](Informe_Técnico_Jimena_Carracedo.pdf)**
 
 ---
 
