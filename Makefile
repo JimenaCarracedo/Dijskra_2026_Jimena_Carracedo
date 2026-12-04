@@ -1,6 +1,6 @@
 CC      = gcc
 CFLAGS  = -std=c11 -Wall -Wextra -Werror -Wpedantic -g -O0
-TARGET  = Pracatico_JimenaCarracedo
+TARGET  = Practico_JimenaCarracedo
 OBJS    = main.o grafo.o dijkstra.o enrutamiento.o tests.o carga.o
 
 all: $(TARGET)

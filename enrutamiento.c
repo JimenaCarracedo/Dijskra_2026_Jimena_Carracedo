@@ -28,6 +28,7 @@ int  construirTablaRutas(const Red *red, int origen, const ResultadoDijkstra *re
         }
     }
     return 0;
+
 }
 void imprimirCamino(const Red *red, ResultadoDijkstra *res, int origen, int destino) {
     if (destino == origen) {

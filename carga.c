@@ -4,6 +4,7 @@
 #include "grafo.h"
 #include "dijkstra.h"
 #include "enrutamiento.h"
+#define BW_REF_MBPS 100000
 static void limpiarBuffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
@@ -27,7 +28,7 @@ int  setNombreRouter_Cargado(Red *red, int idx,  char *nombre){
      if(strlen(nombre)>=MAX_NOMBRE){
         return -1;
      }
-     if (red->nombres[idx] != nombre) {
+     if (strncmp(red->nombres[idx], nombre, MAX_NOMBRE)!=0) {
         strcpy(red->nombres[idx], nombre);
         }
      red->nombres[idx][strcspn(red->nombres[idx], "\n")]='\0';
@@ -39,7 +40,17 @@ char  *leerNombreRouter(int idx, char *destino){
     fgets(destino, MAX_NOMBRE, stdin);
     return destino;
 }
+int calcularCostoOSPF(void){
+    int anchodebanda=0;
+    while(leerEntero("Ingrese un ancho de banda entre 1Mbps y 100.000Mbps\n", &anchodebanda)!=0||anchodebanda<1||anchodebanda>100000){
 
+    }
+    int costo=BW_REF_MBPS/anchodebanda;
+    if(costo<=0){
+        costo=1;
+    }
+    return costo;
+}
 int  cargaManualdeDatos(Red *red){
     int cant_routers;
     while(leerEntero("Ingrese la cantidad de routers\n", &cant_routers)!=0 ||cant_routers<1 ||cant_routers>MAX_ROUTERS){
@@ -59,7 +70,6 @@ int  cargaManualdeDatos(Red *red){
             }
         }
     }
-    int costo;
 
     char check=' ';
     for(int i=0; i<cant_routers; i++){
@@ -74,9 +84,7 @@ int  cargaManualdeDatos(Red *red){
 
 
             if(check=='S'||check=='s'){
-            printf("Ingrese el costo desde el router %s al %s\n", red->nombres[i], red->nombres[j]);
-            scanf("%d", &costo);
-            red->matriz[i][j]=costo;
+            red->matriz[i][j]=calcularCostoOSPF();
             red->matriz[j][i]=red->matriz[i][j];
             }
         }
@@ -106,20 +114,17 @@ int agregarEnlaceaRedCargadaManualmente(Red *red){
     if (i == j){
             return -1;
     }
-    int costo;
-    while(leerEntero("Ingrese el costo de conexion.\n", &costo)!=0){
-         printf("Ingrese dato valido.\n");
-         continue;
+    if (red->matriz[i][j] != INF && red->matriz[i][j] != 0){
+            return -1;
     }
+    int costo=calcularCostoOSPF();
     if(costo <0){
         return -1;
     }
     if (costo == 0){
             return -1;
     }
-    if (red->matriz[i][j] != INF && red->matriz[i][j] != 0){
-            return -1;
-    }
+
     red->matriz[i][j] = costo;
     red->matriz[j][i] = red->matriz[i][j];
     return 0;
